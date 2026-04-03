@@ -1,0 +1,22 @@
+.nav-button {
+    display: inline-block;
+    border: 2px solid darkblue;
+    background-color: steelblue;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.nav-button a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-button:hover {
+    border-color: white;
+    background-color: darkblue;
+}
+
+.nav-button:hover a {
+    color: yellow;
+}

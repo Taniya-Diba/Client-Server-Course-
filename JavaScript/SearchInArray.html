@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search in the Array</title>
+    <meta charset="utf-8"/>
+    <style>
+        form{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 600px;
+            background-color: rgb(197, 190, 181);
+            padding: 30px;
+            margin: auto;
+            border-radius: 10px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        input{
+            width: 300px;
+            margin-bottom: 20px;
+        }
+        .highlight {
+            color: rgb(255, 52, 16);
+            font-weight: bold;
+        }
+        
+        .searchButton{
+            justify-self: center;
+            align-self: center;
+            width: 500px;
+            height: 30px;
+            border-radius: 5px;
+            background-color: bisque;
+            border-color: rgb(250, 228, 182);
+            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        } 
+
+        .output1msg{
+            color: rgb(69, 36, 36);
+        }
+    </style>
+
+    <script>
+        let array = [];
+        let rows = 0;
+        let cols = 0;
+        let generated = false;
+
+        function generateArray() {
+            rows = parseInt(document.getElementById("rows").value);
+            cols = parseInt(document.getElementById("columns").value);
+            array = [];
+
+            for (let i = 0; i < rows; i++) {
+                array[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    array[i][j] = Math.floor(Math.random() * 10) + 1;
+                }
+            }
+
+            generated = true;
+
+            document.getElementById("output1").innerHTML = 
+                "Array generated! Search for a number.";
+        }
+
+        function searchNumber() {
+            if (!generated) {
+                document.getElementById("output1").innerHTML = 
+                    "Please generate the array first!";
+                return;
+            }
+
+            let value = parseInt(document.getElementById("inputValue").value);
+
+            let result = "";
+
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    if (array[i][j] === value) {
+                        result += `<span class="highlight">${array[i][j]} , </span> `;
+                    } else {
+                        result += array[i][j] + " , ";
+                    }
+                }
+                result += "<br>";
+            }
+
+            document.getElementById("output2").innerHTML = result;
+        }
+
+        function main() {
+            document.getElementById("s2button").addEventListener("click", generateArray);
+            document.getElementById("s3button").addEventListener("click", searchNumber);
+        }
+
+        window.onload = main;
+    </script>
+</head>
+
+<body>
+    <form action="#">
+        <p>
+            <label>Enter the number of rows
+                <input id="rows" type="number" />
+            </label>
+        </p>
+
+        <p>
+            <label>Enter the number of columns
+                <input id="columns" type="number" />
+            </label>
+        </p>
+
+        <input id="s2button" type="button" value="Submit" class="searchButton"/>
+        <p class="output1msg" id="output1"></p>
+        <p>
+            <label>Enter the number you're looking for
+                <input id="inputValue" type="number" />
+            </label>
+        </p>
+        <input id="s3button" type="button" value="Search" class="searchButton"/>
+
+        <p id="output2"></p>
+    </form>
+</body>
+</html>

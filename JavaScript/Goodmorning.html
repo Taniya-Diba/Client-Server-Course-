@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Reading time </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <script type="text/javascript">
+            var name = window.prompt("What is your name?");
+            var now = new Date();
+            var hours = now.getHours();
+            if (hours < 12) {
+                document.write("<h1> Good Morning, " + name + "!</h1>");
+            } else if (hours < 18) {
+                document.write("<h1> Good Afternoon, " + name + "!</h1>");
+            } else  if (hours < 21){
+                document.write("<h1> Good Evening, " + name + "!</h1>");
+            } else{
+                document.write("<h1> Good Night, " + name + "!</h1>");
+            }
+        </script>
+    </head>
+    <body>
+
+    </body>
+</html>

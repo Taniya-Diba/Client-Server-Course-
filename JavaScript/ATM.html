@@ -1,0 +1,99 @@
+<!-- /
+ * challenge: ATM system
+    *Requirements:
+    *    -intial balance of 1000 tl
+    *    -continuously prompt the user to select an option
+    *Operations:
+    *    - Display balance
+    *   - Deposit money
+    *   - Withdraw money
+    *    - Exit
+    *Rules: 
+    *    - for Withdrawal, check for sufficient balance
+    *    - for Deposit, navigate amounts are not allowed
+    *    - After the user exits, display a history of transactions (deposits and withdrawals) and the final balance.
+    *The program should continue running until the user selects the exit option.
+*/ -->
+<Doctype html>
+<html>
+    <head>
+        <title>ATM System</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            var balance = 1000;
+            var transactionHistory = " \n Initial Balance: 1000 TL\n";
+
+            function displayBalance() {
+                alert("Your balance is: " + balance);
+            }
+
+            function depositMoney() {
+                var amount = prompt("Enter the amount to deposit:");
+                if (amount > 0) {
+                    balance += parseInt(amount);
+                    alert("Deposit successful. Your new balance is: " + balance);
+                } else {
+                    alert("Invalid amount. Please enter a positive number.");
+                }
+                transactionHistory += "Deposit: " + amount + " TL\n";
+                window.location.reload();
+            }
+
+            function withdrawMoney() {
+                var amount = prompt("Enter the amount to withdraw:");
+                if (amount > 0 && amount <= balance) {
+                    balance -= parseInt(amount);
+                    alert("Withdrawal successful. Your new balance is: " + balance);
+                } else {
+                    alert("Invalid amount or insufficient funds.");
+                }
+                transactionHistory += "Withdrawal: " + amount + " TL\n";
+                window.location.reload();
+            }
+
+            function exitATM() {
+                alert("Thank you for using the ATM. Goodbye!");
+                document.write("<h2>Transaction History</h2>" + transactionHistory + "<p>Final Balance: " + balance + "</p>");
+                window.location.reload();
+            }    
+
+        </script>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f0f0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+            button {
+                margin: 10px;
+                padding: 10px 20px;
+                font-size: 16px;
+                color: white;
+                cursor: pointer;
+                background-color: rgb(68, 68, 143);
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Welcome to the ATM System</h1>
+            <div id="menu" style="background-color: lightslategrey; padding: 20px; border-radius: 10px;">
+                <script>
+                    document.write("<h2 > Balance: " + balance + " TL </h2>");
+                </script>
+                <h2>Menu</h2>
+                <button onclick="depositMoney()">Deposit Money</button>
+                <button onclick="withdrawMoney()">Withdraw Money</button>
+                <button onclick="exitATM()">Exit</button>
+            </div>
+            <script>
+                updateBalance();
+            </script>
+        </main>
+
+    </body>
+</html>

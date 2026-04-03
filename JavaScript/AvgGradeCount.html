@@ -1,0 +1,70 @@
+<!-- /* 
+ * Challenge:
+    * Create a webpage that allows the user to input student names and their corresponding grades.
+    * After the user has finished entering data, display a table that lists each student and their grade.
+    * Below the table, display the average grade for the class.
+    * Additionally, create a second table that categorizes the grades into three ranges: 0-50, 51-75, and 76-100. 
+    *For each range, display a (*) instead of the number of students that fall into that category.
+    * For example, if there are 3 students with grades between 76-100, the table should display three (*) in the corresponding cell.
+*/ -->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Avg Grade Table </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            var Students =[];
+            var Grades = [];
+            var grade75Count = "";
+            var grade50Count = "";
+            var grade0Count = "";
+            var sum = 0;
+            var avg = 0;
+            while (true){
+                var name = window.prompt("Enter a student name (or type 'done' to finish): ");
+                if (name.toLowerCase() === "done") {
+                    break;
+                }
+                var grade = window.prompt("Enter the grade for " + name + ": ");
+                Students.push(name);
+                Grades.push(parseInt(grade));
+                sum = sum + parseInt(grade);
+            }
+            var avg = sum / Students.length;    
+            // add a * in the row of each range for each grade in that range
+            for (var i =0; i<Grades.length; i++){
+                if (Grades[i] >= 76 && Grades[i] <=100){
+                    grade75Count = grade75Count + "<p style='color: red;'> * </p>";
+                }
+                else if (Grades[i] >= 51 && Grades[i] <=75){
+                    grade50Count = grade50Count + "<p style='color: green;'> * </p>";
+                }
+                else if (Grades[i] <=50){
+                    grade0Count = grade0Count + "<p style='color: blue;'> * </p>";
+                }
+            }
+
+            //Grades table
+            document.write("<table border='1'><tr><th>Student</th><th>Grade</th></tr>");
+            for (var i = 0; i < Students.length; i++) {
+                document.write("<tr><td>" + Students[i] + "</td><td>" + Grades[i] + "</td></tr>");
+            }
+            document.write("</table>");
+             //the grades' range table
+            document.write("<table border='1'><tr><th>Range</th><th>Number of Students</th></tr>");
+            // add a * in the row of each range for each grade in that range
+            document.write("<tr><td>76-100</td><td>" + grade75Count  + "</td></tr>");
+            document.write("<tr><td>51-75</td><td>" + grade50Count  + "</td></tr>");
+            document.write("<tr><td>0-50</td><td>" + grade0Count  + "</td></tr>");
+            document.write("</table>");
+
+            avg = sum / parseInt(Students.length);
+            document.write("<h1> The average grade is: " + avg + "</h1>");
+        </script>
+    </head>
+    <body>
+
+    </body>
+</html>

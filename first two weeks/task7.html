@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Absolute positioning</title>
+        <style type="text/css">
+            .first-img {
+                position: absolute;
+                top: 50px;
+                left: 50px;
+                z-index: 1;
+            }
+            .second-img {
+                position: absolute;
+                top: 50px;
+                left: 300px;
+                z-index: 2;
+            }
+            .text {
+                position: absolute;
+                top: 200px;
+                left: 50px;
+                color: rgb(2, 50, 114);
+                z-index: 3;
+            }
+            .super {
+                position: relative;
+                top: -1ex;
+                color: rgb(2, 50, 114);
+            }
+            .first-text {
+                position: relative;
+                top: 250px;
+                left: 50px;
+                color: rgb(2, 50, 114);
+            }
+            .second-text {
+                position: relative;
+                top: 255px;
+                left: 50px;
+                color: rgb(2, 50, 114);
+            }
+        </style>
+    </head>
+    <body>
+        <p>
+            <img class="first-img" src="https://images.pexels.com/photos/104827/cat-pet-animal-domestic-104827.jpeg?cs=srgb&dl=pexels-pixabay-104827.jpg&fm=jpg" alt="Example image" width="200px
+            "/>
+        </p>
+        <p>
+            <img class="second-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYw9C9symoJYNAPG3LZPlLhdOttTKAVN12SGbFTGwkTkxT2nOowQhx16c&s" alt="second example" width="200px"/>
+        </p>
+        <p class="text"> This is the text of this absolute positioning exercise! </p>
+        <p class="first-text">
+            This is the <span class="super">first</span> sentence of the relative positioning exercise.
+        </p>
+        <p class="second-text">
+            This is the second sentence of the relative positioning exercise. This is the third sentence of the relative positioning exercise.
+        </p>
+    </body>
+</html>

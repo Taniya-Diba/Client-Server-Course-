@@ -1,0 +1,61 @@
+<!-- Challange
+    write a JavaScript program that simulates a simple calculator.
+    The program should ask the user to enter:
+    - An operation (+,-,*, /)
+    - Tow input numbers
+    The calculation must be performed inside a function, 
+    and the operation selection must be handled using a switch-case.
+-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Simple Calculator</title>
+        <meta charset="utf-8" />
+        <script>
+            var op = window.prompt("Enter the operation: ( + , - , / , *)")
+            var num1 = window.prompt("Enter the first number: ")
+            var num2 = window.prompt("Enter the second number: ")
+            var result;
+            
+            function calc(op , num1 ,num2, result ){
+                num1 = parseInt(num1);
+                num2 = parseInt(num2) ;
+                switch(op){
+                    case "+":
+                        result =  num1 + num2;
+                        break;
+                    case "-":
+                        result = num1 - num2;
+                        break;
+                    case "/":
+                        result = num1 / num2;
+                        break;
+                    case "*":
+                        result = num1 * num2;
+                        break;
+                }
+                return result;
+            }
+            window.addEventListener("load",calc);
+            document.writeln("<div><h1>The Calculation is done!</h1>");
+            document.writeln("<h2> The first numebr= "+num1+"</h2>");
+            document.writeln("<h2> The second numebr= "+num2+"</h2>");
+            document.writeln("<h2> The operation= "+op+"</h2>");
+            document.writeln("<h2> Result= "+calc(op,num1,num2,result)+"</h2>")
+            document.writeln("</div>");
+        </script>
+        <style>
+            div{
+                background-color: rgb(43, 43, 43);
+                color: greenyellow;
+                padding: 10px;
+                border-radius: 5px;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: small;
+            }
+        </style>
+    </head>
+    <body>
+
+    </body>
+</html>

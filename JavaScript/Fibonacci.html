@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Fibonacci</title>
+        <meta charset="utf-8"/>
+        <script>
+            function fibonacci(n){
+                if(n == 0){
+                    return 0;
+                } else if (n == 1){
+                    return 1;
+                } else {
+                    return fibonacci(n-1) + fibonacci(n-2);
+                }
+            }
+
+            function run() {
+                var n = parseInt(window.prompt("Enter the number: ")); // fix: string → number
+                var output = "<h1>Fibonacci for "+n+" numbers: </h1>";
+
+                for(var i = 0; i < n; ++i){
+                    output += fibonacci(i) + ", ";
+                }
+
+                document.getElementById("results").innerHTML = output; // fix: set AFTER loop
+            }
+
+            window.addEventListener("load", run, false); // fix: call run(), not fibonacci()
+        </script>
+        <style>
+            div{
+                font: 300;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                background-color: rgb(35, 42, 61);
+                width: 500px;
+                padding: 30px;
+                color: rgb(20, 235, 255);
+                justify-self: center;
+                border-radius: 20px;
+            }
+            h1{
+                color: azure;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="results"></div>
+    </body>
+</html>

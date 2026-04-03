@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Avg Grade Table </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            var Students =[];
+            var Grades = [];
+            var sum = 0;
+            var avg = 0;
+            while (true){
+                var name = window.prompt("Enter a student name (or type 'done' to finish): ");
+                if (name.toLowerCase() === "done") {
+                    break;
+                }
+                var grade = window.prompt("Enter the grade for " + name + ": ");
+                Students.push(name);
+                Grades.push(parseInt(grade));
+                sum = sum + parseInt(grade);
+            }
+            var avg = sum / Students.length;    
+            document.write("<table border='1'><tr><th>Student</th><th>Grade</th></tr>");
+            for (var i = 0; i < Students.length; i++) {
+                document.write("<tr><td>" + Students[i] + "</td><td>" + Grades[i] + "</td></tr>");
+            }
+            document.write("</table>");
+            avg = sum / parseInt(Students.length);
+            document.write("<h1> The average grade is: " + avg + "</h1>");
+        </script>
+    </head>
+    <body>
+
+    </body>
+</html>

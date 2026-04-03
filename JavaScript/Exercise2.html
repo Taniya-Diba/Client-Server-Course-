@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exersice 2</title>
+        <meta charset="utf-8"/>
+        <script>
+            var a = new Array(10);
+            for (var i=0; i<a.length; i++){
+                a[i] = Math.floor(1+Math.random()*5);
+            }
+
+            function buttonClicked (){
+                var number;
+                number = parseInt(document.getElementById("inputvalue").value) ;
+                document.getElementById("output").innerHTML = a.indexOf(realInput);
+                
+            }
+
+            function main(){
+                document.getElementById("SearchButton").addEventListener("click",buttonClicked,false);
+
+            }
+
+            window.addEventListener("load",main,false);
+        </script>
+    </head>
+    <body>
+        <form action="#">
+            <p>
+                <label>Enter Your Number
+                    <input id="inputValue" type="number" />
+                    <input id="searchButton" type="button" value="Search"/>
+                </label>
+            </p>
+            <p id="output">
+
+            </p>
+        </form>
+    </body>
+</html>
