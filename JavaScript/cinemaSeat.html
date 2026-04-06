@@ -1,0 +1,268 @@
+<!-- Task:
+Js program that simulates a simple cinema seatbooking system.
+The Cinema hall is represented as a 2D array, where the rows represent the seat rows and the columns represent the seat in each row.
+Each seat can have the value 0 (available) or 1 (booked).
+Initial Setup:
+-Cinema hall has 5 rows and 6 seats per row, all seats are initially available (0).
+Operations:
+The program should ask the user to choose an option:
+1. Show seats
+2. Reserve a seat (Automatically assigning the first available seat or by giving seat options)
+3. Cancel a reservation
+Requirements:
+1. Use a 2D array to store the seat information.
+2. Use functions for each operation (ShowSeats(), ReserveSeat(), CancelReservation())
+3. Validate inputs: Row and Columns must be within the valid bounds.
+4. Seat Rules:
+-If a seat is already booked , show watning if the user tries to book it again.
+-If a seat is empty, allow reservation.
+-If user tries to cacel a reservation for an empty seat, show warning.
+Bonus points:
+1. Count total reserved seats
+2. Show percentage of occupancy -->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Cinema Seat Booking</title>
+        <meta charset="utf-8">
+        <script>
+            // Persist state in sessionStorage so it survives any accidental reloads
+            var cinemaHall = JSON.parse(sessionStorage.getItem('cinemaHall')) || [
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0]
+            ];
+            var mySeats = JSON.parse(sessionStorage.getItem('mySeats')) || [
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0]
+            ];
+
+            function saveState() {
+                sessionStorage.setItem('cinemaHall', JSON.stringify(cinemaHall));
+                sessionStorage.setItem('mySeats', JSON.stringify(mySeats));
+            }
+
+            function ShowSeats() {
+                var html = "<h2>Cinema Hall Seating</h2>";
+                html += "<br/>";
+                html += "<div class='screen'>Screen</div>";
+                html += "<br/>";
+                for (var i = 0; i < cinemaHall.length; i++) {
+                    for (var j = 0; j < cinemaHall[i].length; j++) {
+                        if (cinemaHall[i][j] === 0) {
+                            html += "<button onclick='ReserveSeat(" + i + "," + j + ")'><img class='available-seat' src='https://static.thenounproject.com/png/2049821-200.png' alt='Available Seat'/></button>  ";
+                        } else {
+                            html += "<button style='background-color: rgb(247, 129, 100);'><img class='booked-seat' src='https://cdn-icons-png.flaticon.com/512/24/24868.png' alt='Booked Seat'/></button>  ";
+                        }
+                    }
+                    html += "<br/>";
+                }
+                document.getElementById('CinemaHall').innerHTML = html;
+            }
+
+            function ShowMySeats() {
+                var html = "<h2>My Reserved Seats</h2>";
+                for (var i = 0; i < mySeats.length; i++) {
+                    for (var j = 0; j < mySeats[i].length; j++) {
+                        if (mySeats[i][j] === 1) {
+                            html += "<button style='background-color: rgb(247, 129, 100);' onclick='CancelReservation(" + i + "," + j + ")'><img class='booked-seat' src='https://cdn-icons-png.flaticon.com/512/24/24868.png' alt='Booked Seat' /></button>  ";
+                        } else {
+                            html += "<button><img class='available-seat' src='https://static.thenounproject.com/png/2049821-200.png' alt='Available Seat' /></button>  ";
+                        }
+                    }
+                    html += "<br/>";
+                }
+                document.getElementById('MySeats').innerHTML = html;
+            }
+
+            function ReserveSeat(row, col) {
+                if (row < 0 || row >= cinemaHall.length || col < 0 || col >= cinemaHall[0].length) {
+                    window.alert("Invalid seat selection. Please try again.");
+                } else if (cinemaHall[row][col] === 1) {
+                    window.alert("Seat already booked. Please choose another seat.");
+                } else {
+                    cinemaHall[row][col] = 1;
+                    mySeats[row][col] = 1;
+                    saveState();
+                    window.alert("Seat reserved successfully.");
+                    updateInfo();
+                    ShowSeats();
+                }
+            }
+
+            function AutoReservation() {
+                for (var i = 0; i < cinemaHall.length; i++) {
+                    for (var j = 0; j < cinemaHall[i].length; j++) {
+                        if (cinemaHall[i][j] === 0) {
+                            cinemaHall[i][j] = 1;
+                            mySeats[i][j] = 1;
+                            saveState();
+                            window.alert("Seat reserved successfully at Row: " + (i + 1) + " Column: " + (j + 1));
+                            updateInfo();
+                            ShowSeats();
+                            return;
+                        }
+                    }
+                }
+                window.alert("No available seats to reserve.");
+            }
+
+            function CancelReservation(row, col) {
+                if (row < 0 || row >= cinemaHall.length || col < 0 || col >= cinemaHall[0].length) {
+                    window.alert("Invalid seat selection. Please try again.");
+                } else if (cinemaHall[row][col] === 0) {
+                    window.alert("Seat is already empty. Please choose another seat.");
+                } else {
+                    cinemaHall[row][col] = 0;
+                    mySeats[row][col] = 0;
+                    saveState();
+                    window.alert("Seat reservation cancelled successfully.");
+                    updateInfo();
+                    ShowSeats();
+                    ShowMySeats();  // refresh the visible "My Seats" panel after cancellation
+                }
+            }
+
+            function TotalReservedSeats() {
+                var count = 0;
+                for (var i = 0; i < cinemaHall.length; i++) {
+                    for (var j = 0; j < cinemaHall[i].length; j++) {
+                        if (cinemaHall[i][j] === 1) {
+                            count++;
+                        }
+                    }
+                }
+                return count;
+            }
+
+            function updateInfo() {
+                var total = TotalReservedSeats();
+                var totalSeats = cinemaHall.length * cinemaHall[0].length;
+                document.getElementById('totalSeats').innerText = total;
+                document.getElementById('occupancy').innerText = ((total / totalSeats) * 100).toFixed(1) + "%";
+            }
+
+            window.onload = function() {
+                updateInfo();
+                ShowSeats();
+            };
+        </script>
+        <style>
+            body{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                align-content: center;
+            }
+            .infoDiv{
+                display: flex;
+                width:700px;
+                background-color: antiquewhite;
+                justify-content: space-around;
+                padding: 10px;
+                margin: 10px;
+                border-radius: 25px;
+            }
+            .cinemaHallDiv{
+                background-color: lightgray;
+                padding: 20px;
+                border-radius: 25px;
+                width: 900px;
+                height: 500px;
+            }
+            .operationDiv{
+                display: flex;
+                flex-direction: column;
+                background-color:rgb(147, 146, 146);
+                padding: 10px;
+                margin: 10px;
+                border-radius: 25px;
+                width: 300px;
+                height: 500px;
+                color: rgb(0, 0, 0);
+                padding-top: 20px;
+                padding-bottom: auto;
+            }
+            .available-seat {
+                width: 30px;
+                height: 30px;
+            }
+            .booked-seat {
+                width: 30px;
+                height: 30px;
+            }
+            .mySeatDiv{
+                justify-content: center;
+                margin-top: 10px;
+            }
+            .container{
+                display: flex;
+                flex-direction: row;
+            }
+            button{
+                background-color: rgb(235, 219, 147);
+                border: none;
+                padding: 10px;
+                margin: 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                color: black;
+                font-weight: bold;
+                justify-self: center;
+            }
+            .operationDiv button{
+                margin-left: auto;
+                margin-right: 10px;
+                width: 250px;
+            }
+            .mySeatDiv button{
+                margin: 2px;
+                width: 40px;
+                height: 40px;
+                justify-content: center;
+            }
+            .mySeatDiv img{
+                width: 25px;
+                height: 25px;
+            }
+            .screen {
+                width: 500px;
+                height: 30px;
+                background-color: #333;
+                color: white;
+                line-height: 30px;
+                text-align: center;
+                border-radius: 5px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Welcome to the Cinema Seat Booking System</h1>
+        <div id="info" class="infoDiv">
+            <h2>Total Reserved Seats: <span id="totalSeats">0</span></h2>
+            <h2>Occupancy Rate: <span id="occupancy">0%</span></h2>
+        </div>
+        <div class="container">
+            <div id="CinemaHall" class="cinemaHallDiv"></div>
+            
+            <div id="Operations" class="operationDiv">
+                <h2>Your reserved Seats</h2>
+                <div class="buttonsDiv">
+                    <button onclick="AutoReservation()">Automatically Reserve a Seat</button>
+                    <button onclick="ShowMySeats()">Show My Reserved Seats</button>
+                </div>
+                <div class="mySeatDiv" id="MySeats"></div>
+            </div>
+        </div>
+    </body>
+</html>
